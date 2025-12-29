@@ -1,0 +1,32 @@
+{
+    "name": "cypress-demoblaze-tests",
+    "version": "1.0.0",
+    "description": "Cypress E2E & API Test Suite for Demoblaze - Technical Assessment",
+    "author": "QA Automation Engineer",
+    "license": "MIT",
+    "scripts": {
+        "cy:open": "cypress open",
+        "cy:run": "cypress run",
+        "cy:run:e2e": "cypress run --spec 'cypress/e2e/e2e-purchase.cy.js'",
+        "cy:run:api": "cypress run --spec 'cypress/e2e/api-auth.cy.js'",
+        "cy:run:headed": "cypress run --headed",
+        "cy:run:chrome": "cypress run --browser chrome",
+        "cy:run:firefox": "cypress run --browser firefox",
+        "test": "cypress run",
+        "test:report": "cypress run --reporter mochawesome"
+    },
+    "devDependencies": {
+        "cypress": "^13.6.2",
+        "@faker-js/faker": "^8.3.1",
+        "mochawesome": "^7.1.3",
+        "mochawesome-merge": "^4.3.0",
+        "mochawesome-report-generator": "^6.2.0"
+    },
+    "keywords": [
+        "cypress",
+        "e2e",
+        "api-testing",
+        "automation",
+        "demoblaze"
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "validUser": {
+        "name": "John Doe",
+        "country": "United States",
+        "city": "New York",
+        "creditCard": "4111111111111111",
+        "month": "12",
+        "year": "2025"
+    },
+    "alternativeUser": {
+        "name": "Jane Smith",
+        "country": "Canada",
+        "city": "Toronto",
+        "creditCard": "5500000000000004",
+        "month": "06",
+        "year": "2026"
+    },
+    "internationalUser": {
+        "name": "Carlos García",
+        "country": "Spain",
+        "city": "Madrid",
+        "creditCard": "378282246310005",
+        "month": "09",
+        "year": "2027"
+    }
+}

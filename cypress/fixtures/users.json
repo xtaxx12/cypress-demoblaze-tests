@@ -1,0 +1,16 @@
+{
+    "existingUser": {
+        "username": "existing_test_user",
+        "password": "ExistPass123!"
+    },
+    "validCredentials": {
+        "passwordPattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{8,}$"
+    },
+    "apiResponses": {
+        "signupSuccess": "",
+        "signupExistingUser": "This user already exist.",
+        "loginSuccess": "Auth_token:",
+        "loginInvalidCredentials": "User does not exist.",
+        "loginWrongPassword": "Wrong password."
+    }
+}
