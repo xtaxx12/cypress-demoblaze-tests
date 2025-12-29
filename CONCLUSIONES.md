@@ -371,10 +371,6 @@ CartPage.fillOrderForm({
 
 <div align="center">
 
-**Documento preparado por:**  
-*QA Automation Engineer - SDET*
-
-**Fecha de análisis:** Diciembre 2024
 
 ---
 

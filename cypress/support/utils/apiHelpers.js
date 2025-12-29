@@ -1,26 +1,7 @@
-/**
- * API Helper Utilities
- * 
- * Provides helper functions for API testing
- * 
- * @module utils/apiHelpers
- */
-
-/**
- * Base64 encode credentials (if needed for auth)
- * @param {string} username 
- * @param {string} password 
- * @returns {string} Base64 encoded string
- */
 export const encodeCredentials = (username, password) => {
     return btoa(`${username}:${password}`);
 };
 
-/**
- * Parse API response body consistently
- * @param {Object} response - Cypress response object
- * @returns {Object} Parsed response data
- */
 export const parseApiResponse = (response) => {
     const { status, body, duration, headers } = response;
 
@@ -59,12 +40,6 @@ export const parseApiResponse = (response) => {
     };
 };
 
-/**
- * Validate response structure
- * @param {Object} response - Cypress response object
- * @param {Object} expected - Expected structure
- * @returns {boolean} Validation result
- */
 export const validateResponseStructure = (response, expected) => {
     const { status, hasBody, hasError, hasToken } = expected;
 
@@ -100,9 +75,6 @@ export const validateResponseStructure = (response, expected) => {
     return { isValid, errors };
 };
 
-/**
- * Default export
- */
 export default {
     encodeCredentials,
     parseApiResponse,

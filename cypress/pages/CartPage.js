@@ -1,17 +1,5 @@
-/**
- * CartPage Page Object
- * Encapsulates all interactions with the shopping cart page
- * 
- * @class CartPage
- */
 class CartPage {
-    // ============================================
-    // SELECTORS
-    // ============================================
 
-    /**
-     * Cart table elements
-     */
     get cartTable() {
         return cy.get('#tbodyid');
     }
@@ -24,23 +12,14 @@ class CartPage {
         return cy.get('#tbodyid:empty');
     }
 
-    /**
-     * Cart summary
-     */
     get totalPrice() {
         return cy.get('#totalp');
     }
 
-    /**
-     * Action buttons
-     */
     get placeOrderButton() {
         return cy.get('button[data-target="#orderModal"]');
     }
 
-    /**
-     * Order Modal elements
-     */
     get orderModal() {
         return cy.get('#orderModal');
     }
@@ -81,9 +60,6 @@ class CartPage {
         return cy.get('#orderModal .btn-secondary');
     }
 
-    /**
-     * Success modal elements
-     */
     get successModal() {
         return cy.get('.sweet-alert');
     }
@@ -100,51 +76,28 @@ class CartPage {
         return cy.get('.sweet-alert .confirm');
     }
 
-    // ============================================
-    // ACTIONS
-    // ============================================
-
-    /**
-     * Navigate to cart page
-     */
     visit() {
         cy.visit('/cart.html');
         this.waitForPageLoad();
         return this;
     }
 
-    /**
-     * Wait for cart page to be fully loaded
-     */
     waitForPageLoad() {
         cy.get('.table', { timeout: 10000 }).should('be.visible');
-        // Allow time for cart items to load via API
         cy.wait(2000);
         return this;
     }
 
-    /**
-     * Verify cart contains expected number of items
-     * @param {number} expectedCount - Expected number of items
-     */
     verifyCartItemCount(expectedCount) {
         this.cartItems.should('have.length', expectedCount);
         return this;
     }
 
-    /**
-     * Verify a specific product is in the cart
-     * @param {string} productName - Name of the product to verify
-     */
     verifyProductInCart(productName) {
         this.cartTable.should('contain.text', productName);
         return this;
     }
 
-    /**
-     * Get cart items as array of objects with name and price
-     * @returns {Cypress.Chainable<Array>}
-     */
     getCartItemsData() {
         return this.cartItems.then(($rows) => {
             const items = [];
@@ -162,49 +115,28 @@ class CartPage {
         });
     }
 
-    /**
-     * Delete a product from cart by name
-     * @param {string} productName - Name of the product to delete
-     */
     deleteProduct(productName) {
         cy.get('#tbodyid tr').contains('td', productName)
             .parent('tr')
             .find('a')
             .contains('Delete')
             .click();
-        cy.wait(1000); // Wait for deletion to process
+        cy.wait(1000);
         return this;
     }
 
-    /**
-     * Get total price from cart
-     * @returns {Cypress.Chainable<number>}
-     */
     getTotalPrice() {
         return this.totalPrice.invoke('text').then((text) => {
             return parseInt(text) || 0;
         });
     }
 
-    /**
-     * Click Place Order button to open order form
-     */
     clickPlaceOrder() {
         this.placeOrderButton.click();
         this.orderModal.should('be.visible');
         return this;
     }
 
-    /**
-     * Fill the order form with provided data
-     * @param {Object} orderData - Order form data
-     * @param {string} orderData.name - Customer name
-     * @param {string} orderData.country - Country
-     * @param {string} orderData.city - City
-     * @param {string} orderData.creditCard - Credit card number
-     * @param {string} orderData.month - Expiry month
-     * @param {string} orderData.year - Expiry year
-     */
     fillOrderForm(orderData) {
         const { name, country, city, creditCard, month, year } = orderData;
 
@@ -218,18 +150,11 @@ class CartPage {
         return this;
     }
 
-    /**
-     * Complete the purchase by clicking Purchase button
-     */
     completePurchase() {
         this.purchaseButton.click();
         return this;
     }
 
-    /**
-     * Verify purchase was successful
-     * @param {string} expectedName - Expected name in confirmation
-     */
     verifyPurchaseSuccess(expectedName = null) {
         this.successModal.should('be.visible');
         this.successTitle.should('contain.text', 'Thank you for your purchase!');
@@ -241,10 +166,6 @@ class CartPage {
         return this;
     }
 
-    /**
-     * Get purchase confirmation details
-     * @returns {Cypress.Chainable<Object>}
-     */
     getPurchaseConfirmation() {
         return this.successMessage.invoke('text').then((text) => {
             const lines = text.split('\n').filter(line => line.trim());
@@ -261,18 +182,11 @@ class CartPage {
         });
     }
 
-    /**
-     * Close the success modal
-     */
     closeSuccessModal() {
         this.successOkButton.click();
         return this;
     }
 
-    /**
-     * Complete full checkout process
-     * @param {Object} orderData - Order form data
-     */
     checkout(orderData) {
         this.clickPlaceOrder();
         this.fillOrderForm(orderData);

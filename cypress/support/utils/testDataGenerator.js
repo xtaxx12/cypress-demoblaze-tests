@@ -1,29 +1,11 @@
-/**
- * Test Data Generator Utilities
- * 
- * Provides helper functions for generating random test data
- * to ensure test independence and re-executability
- * 
- * @module utils/testDataGenerator
- */
-
 import { faker } from '@faker-js/faker';
 
-/**
- * Generate a unique username with timestamp and random suffix
- * @returns {string} Unique username
- */
 export const generateUsername = () => {
     const timestamp = Date.now();
     const randomSuffix = faker.string.alphanumeric(6);
     return `testuser_${timestamp}_${randomSuffix}`;
 };
 
-/**
- * Generate a secure random password
- * @param {number} length - Password length (default: 12)
- * @returns {string} Random password
- */
 export const generatePassword = (length = 12) => {
     return faker.internet.password({
         length,
@@ -32,20 +14,11 @@ export const generatePassword = (length = 12) => {
     });
 };
 
-/**
- * Generate complete user registration data
- * @returns {Object} User object with username and password
- */
 export const generateUser = () => ({
     username: generateUsername(),
     password: generatePassword()
 });
 
-/**
- * Generate checkout/order form data
- * @param {Object} overrides - Optional overrides for generated data
- * @returns {Object} Complete checkout form data
- */
 export const generateCheckoutData = (overrides = {}) => ({
     name: faker.person.fullName(),
     country: faker.location.country(),
@@ -56,27 +29,14 @@ export const generateCheckoutData = (overrides = {}) => ({
     ...overrides
 });
 
-/**
- * Generate random email address
- * @returns {string} Random email
- */
 export const generateEmail = () => {
     return faker.internet.email();
 };
 
-/**
- * Generate random phone number
- * @returns {string} Random phone number
- */
 export const generatePhone = () => {
     return faker.phone.number();
 };
 
-/**
- * Get a random product from the available products
- * @param {string} category - Optional category filter ('phones', 'laptops', 'monitors')
- * @returns {Object} Random product object
- */
 export const getRandomProduct = (category = null) => {
     const products = {
         phones: [
@@ -107,16 +67,10 @@ export const getRandomProduct = (category = null) => {
         return categoryProducts[Math.floor(Math.random() * categoryProducts.length)];
     }
 
-    // Get random from all products
     const allProducts = [...products.phones, ...products.laptops, ...products.monitors];
     return allProducts[Math.floor(Math.random() * allProducts.length)];
 };
 
-/**
- * Generate array of random products
- * @param {number} count - Number of products to generate
- * @returns {Array} Array of product objects
- */
 export const getRandomProducts = (count = 2) => {
     const products = [];
     const allProducts = [
@@ -129,11 +83,6 @@ export const getRandomProducts = (count = 2) => {
     return shuffled.slice(0, count);
 };
 
-/**
- * Get products by category
- * @param {string} category - Category name
- * @returns {Array} Array of products in category
- */
 const getProductsByCategory = (category) => {
     const products = {
         phones: [
@@ -155,9 +104,6 @@ const getProductsByCategory = (category) => {
     return products[category] || [];
 };
 
-/**
- * Default export with all utilities
- */
 export default {
     generateUsername,
     generatePassword,

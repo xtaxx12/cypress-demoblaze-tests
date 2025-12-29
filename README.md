@@ -323,13 +323,6 @@ npm install
 
 ---
 
-## 👤 Autor
-
-**QA Automation Engineer**  
-Evaluación Técnica - SDET Position
-
----
-
 ## 📄 Licencia
 
 Este proyecto fue creado para propósitos de evaluación técnica.

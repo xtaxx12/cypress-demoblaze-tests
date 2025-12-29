@@ -1,17 +1,5 @@
-/**
- * HomePage Page Object
- * Encapsulates all interactions with the Demoblaze home page
- * 
- * @class HomePage
- */
 class HomePage {
-    // ============================================
-    // SELECTORS
-    // ============================================
 
-    /**
-     * Navigation and header elements
-     */
     get navBrand() {
         return cy.get('#nava');
     }
@@ -36,9 +24,6 @@ class HomePage {
         return cy.get('#nameofuser');
     }
 
-    /**
-     * Category elements
-     */
     get categoriesContainer() {
         return cy.get('.list-group');
     }
@@ -55,9 +40,6 @@ class HomePage {
         return cy.get('a[onclick="byCat(\'monitor\')"]');
     }
 
-    /**
-     * Products grid
-     */
     get productsContainer() {
         return cy.get('#tbodyid');
     }
@@ -66,9 +48,6 @@ class HomePage {
         return cy.get('#tbodyid .card');
     }
 
-    /**
-     * Modal elements
-     */
     get loginModal() {
         return cy.get('#logInModal');
     }
@@ -101,41 +80,23 @@ class HomePage {
         return cy.get('#signInModal .btn-primary');
     }
 
-    // ============================================
-    // ACTIONS
-    // ============================================
-
-    /**
-     * Navigate to the home page
-     */
     visit() {
         cy.visit('/');
         this.waitForPageLoad();
         return this;
     }
 
-    /**
-     * Wait for page elements to be fully loaded
-     */
     waitForPageLoad() {
         cy.get('#tbodyid', { timeout: 15000 }).should('be.visible');
-        // Wait for products to load
         cy.get('#tbodyid .card', { timeout: 15000 }).should('have.length.at.least', 1);
         return this;
     }
 
-    /**
-     * Navigate to cart page
-     */
     goToCart() {
         this.cartLink.click();
         return this;
     }
 
-    /**
-     * Select a category
-     * @param {string} category - 'phones', 'laptops', or 'monitors'
-     */
     selectCategory(category) {
         const categoryMap = {
             phones: this.phonesCategory,
@@ -144,16 +105,11 @@ class HomePage {
         };
 
         categoryMap[category].click();
-        // Wait for products to refresh
-        cy.wait(1000); // API call wait
+        cy.wait(1000);
         this.waitForPageLoad();
         return this;
     }
 
-    /**
-     * Click on a product by its name
-     * @param {string} productName - The name of the product to click
-     */
     clickProduct(productName) {
         cy.get('#tbodyid')
             .contains('.card-title a', productName)
@@ -162,10 +118,6 @@ class HomePage {
         return this;
     }
 
-    /**
-     * Click on a product by its index (0-based)
-     * @param {number} index - The index of the product to click
-     */
     clickProductByIndex(index) {
         cy.get('#tbodyid .card-title a')
             .eq(index)
@@ -173,19 +125,10 @@ class HomePage {
         return this;
     }
 
-    /**
-     * Get all product names currently displayed
-     * @returns {Cypress.Chainable} - Chainable containing product names
-     */
     getProductNames() {
         return cy.get('#tbodyid .card-title a');
     }
 
-    /**
-     * Login with credentials
-     * @param {string} username 
-     * @param {string} password 
-     */
     login(username, password) {
         this.loginLink.click();
         this.loginModal.should('be.visible');
@@ -195,11 +138,6 @@ class HomePage {
         return this;
     }
 
-    /**
-     * Signup with credentials
-     * @param {string} username 
-     * @param {string} password 
-     */
     signup(username, password) {
         this.signupLink.click();
         this.signupModal.should('be.visible');
@@ -209,18 +147,11 @@ class HomePage {
         return this;
     }
 
-    /**
-     * Verify user is logged in
-     * @param {string} username - Expected username to be displayed
-     */
     verifyLoggedIn(username) {
         this.welcomeUser.should('contain.text', username);
         return this;
     }
 
-    /**
-     * Logout current user
-     */
     logout() {
         this.logoutLink.click();
         return this;
